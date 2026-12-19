@@ -1,6 +1,11 @@
 import json
 import sqlite3
 
+OLLAMA_MODEL = "gemma2:27b"
+OLLAMA_MODEL = "nemotron:70b-instruct-q2_K"
+OPENAI_MODEL = "gpt-4o-2024-08-06"
+
+
 
 def extract_entities(text, client, class_format, use_ollama):
     prompt = f" Given the text:\n\n{text}\n\nExtract entities and give a short description. Respond in json"
@@ -37,7 +42,7 @@ def extract_edges(text, existing_entities, client, class_format, use_ollama):
 
 def ollama_structured_call(client, class_format, prompt):
     response = client.chat_completion(
-        model='llama3.2',
+        model=OLLAMA_MODEL,
         pydantic_model=class_format,
         messages=[
             {
@@ -50,7 +55,7 @@ def ollama_structured_call(client, class_format, prompt):
 
 def openai_structured_call( client, class_format, prompt, system_prompt):
     response = client.beta.chat.completions.parse(
-        model="gpt-4o-2024-08-06",  # Use the latest available model
+        model=OPENAI_MODEL,  # Use the latest available model
         messages=[
             {
                 "role": "system",
